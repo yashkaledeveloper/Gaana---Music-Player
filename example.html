@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      async function fetchSongs(folderName) {
+        let response = await fetch(`http://127.0.0.1:5500/${folderName}/`);
+        let data = await response.text();
+
+        let tempDiv = document.createElement("div");
+        tempDiv.innerHTML = data;
+        let songs = tempDiv.getElementsByTagName("a");
+
+        let songLinks = [];
+        for (const s of songs) {
+          if (s.href.endsWith("m4a")) {
+            songLinks.push(s.href);
+          }
+        }
+
+        return songLinks;
+      }
+
+      async function main() {
+        // let s1 = await fetchSongs("Songs");
+        let s1 = await fetchSongs("Hindi Songs");
+        let s2 = await fetchSongs("Only Music");
+        let allSongs = s1.concat(s2);
+      }
+      main();
+    </script>
+  </body>
+</html>
